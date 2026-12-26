@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>Xbox Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111824;--panel2:#172231;--line:#29384b;--muted:#9aa9ba;--lime:#a7f36b;--cyan:#67dce7;--pink:#ff6b8b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 20% -10%,#1c3042 0,transparent 45%),var(--bg);color:#f5f7fb;font:16px/1.45 system-ui,Segoe UI,Arial}
+header{height:68px;padding:0 clamp(16px,4vw,48px);border-bottom:1px solid #253347;background:#080b12e8;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.logo{font-weight:950;letter-spacing:2px;font-size:17px}.logo b{color:var(--lime)}.headright{display:flex;align-items:center;gap:12px}.pill{border:1px solid #33475d;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12px}
+main{max-width:1240px;margin:auto;padding:30px clamp(16px,4vw,48px) 64px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--lime);text-transform:uppercase}h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-2px;margin:9px 0 12px}.sub{color:var(--muted);max-width:680px;margin:0}.toolbar{display:flex;gap:12px;align-items:center;margin:26px 0 18px}.toolbar input{flex:1;min-width:0;background:#111a27;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:white;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:17px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#182536,#101722 68%);min-height:286px;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#6b8b9e}.art{height:138px;position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid #344257;background:linear-gradient(135deg,#23394b,#101722)}.art:before,.art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}.art:before{width:190px;height:190px;right:-32px;top:-100px;background:#a7f36b25}.art:after{width:130px;height:130px;left:-40px;bottom:-90px;background:#67dce72b}.art svg{width:100%;height:100%;position:relative;z-index:1}.cardbody{padding:16px 17px 17px;display:flex;flex-direction:column;gap:9px;flex:1}.genre{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--lime);font-weight:800}.card h2{font-size:21px;margin:0;letter-spacing:-.4px}.card p{font-size:13px;color:var(--muted);margin:0;min-height:38px}.actions{display:flex;gap:9px;margin-top:auto;padding-top:5px}button,.linkbtn{font:inherit;border:1px solid #40536b;background:#202f40;color:#f5f7fb;padding:10px 14px;border-radius:9px;cursor:pointer;text-decoration:none;text-align:center}button.primary{background:var(--lime);border-color:var(--lime);color:#11180d;font-weight:900}.actions button{flex:1}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}.muted{color:var(--muted)}
+.hidden{display:none!important}.panel{border:1px solid var(--line);border-radius:15px;background:#111a27;padding:20px}.panel h2{margin:7px 0 16px;font-size:26px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mapping{display:grid;grid-template-columns:1fr auto;gap:0 18px}.row{padding:11px 0;border-bottom:1px solid #29384b;display:contents}.row span{padding:11px 0;border-bottom:1px solid #29384b}.row kbd{align-self:center;background:#26384c;border:1px solid #52677e;border-radius:6px;padding:4px 9px;font-size:12px;white-space:nowrap}
+#frameWrap{margin-top:16px;background:#000;border:1px solid #34465a;border-radius:12px;overflow:hidden;position:relative;min-height:260px;aspect-ratio:16/9}#gameFrame{width:100%;height:100%;min-height:260px;border:0;display:block;background:#000}#framePlaceholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:radial-gradient(circle at 50% 35%,#26394c,#090d14 70%)}#framePlaceholder h3{font-size:22px;margin:0 0 8px}#framePlaceholder p{max-width:540px;color:var(--muted);font-size:13px}.gamebar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:13px}.gamebar .left,.gamebar .right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.status{font-size:12px;color:var(--muted)}.warning{border-left:3px solid #e6b95b;padding:9px 12px;background:#2a2418;color:#e8d9b6;font-size:12px;border-radius:0 7px 7px 0;margin-top:15px}.subgames{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.subgames button{padding:8px 11px;font-size:12px}.subgames button.active{border-color:var(--lime);color:var(--lime)}.virtual-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.virtual-key{font-size:12px;font-weight:850;letter-spacing:.3px;background:#182738;border-color:#526b82;touch-action:none;user-select:none}.virtual-key.held{background:var(--lime);color:#10170d;border-color:var(--lime);transform:translateY(1px)}.foot{font-size:11px;color:#748398;margin-top:28px;text-align:center}
+@media(max-width:600px){header{height:58px}.pill{display:none}.toolbar{margin-top:20px}#frameWrap{aspect-ratio:4/3}.panel{padding:14px}.gamebar{align-items:stretch}.gamebar .left,.gamebar .right{width:100%}.gamebar button,.gamebar a{flex:1}}
+
+/* Polished arcade motion system */
+html{scroll-behavior:smooth}
+body:before{content:"";position:fixed;inset:-35%;pointer-events:none;z-index:0;background:radial-gradient(circle at 25% 35%,#a7f36b10,transparent 23%),radial-gradient(circle at 75% 55%,#67dce712,transparent 27%);animation:ambientDrift 22s ease-in-out infinite alternate}
+header,main{position:relative;z-index:1}
+.logo{animation:logoPulse 4s ease-in-out infinite}.logo b{text-shadow:0 0 16px #a7f36b55}
+h1{animation:titleRise .8s cubic-bezier(.2,.8,.2,1) both}.glow-title{background:linear-gradient(90deg,#fff 0%,#dfffc6 45%,#fff 75%);background-size:220% auto;color:transparent;background-clip:text;animation:titleRise .8s cubic-bezier(.2,.8,.2,1) both,titleShimmer 8s linear infinite}
+.eyebrow{animation:eyebrowIn .7s ease both}
+.card{opacity:0;animation:cardEnter .65s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--card-index,0)*90ms);will-change:transform,opacity;box-shadow:0 12px 35px #00000020}
+.card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 22px 48px #00000055;border-color:#a7f36b88}
+.card:active{transform:translateY(-2px) scale(.992)}
+.art svg{transition:transform .65s cubic-bezier(.2,.8,.2,1);transform-origin:center}.card:hover .art svg{transform:scale(1.055)}
+.art:before{animation:orbFloat 8s ease-in-out infinite alternate}.art:after{animation:orbFloat 10s ease-in-out infinite alternate-reverse}
+button{transition:transform .16s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;position:relative;overflow:hidden}
+button:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 7px 22px #0004}
+button:active{transform:translateY(1px) scale(.98)}
+button.primary:hover{box-shadow:0 0 22px #a7f36b45}
+button:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 25%,#ffffff22 48%,transparent 70%);transition:transform .55s ease;pointer-events:none}
+button:hover:before{transform:translateX(120%)}
+.screen-enter{animation:screenIn .34s cubic-bezier(.2,.8,.2,1) both}
+#frameWrap{box-shadow:0 18px 50px #0007;animation:frameIn .5s ease both}
+#framePlaceholder{animation:placeholderPulse 2.5s ease-in-out infinite}
+.virtual-key{min-height:44px;box-shadow:inset 0 1px #ffffff12,0 5px 14px #0004}
+.virtual-key.held{box-shadow:0 0 0 2px #a7f36b66,0 0 22px #a7f36b55}
+#musicToggle.music-on{border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px #a7f36b35}
+#controllerBadge{transition:color .2s,border-color .2s}
+@keyframes ambientDrift{from{transform:translate3d(-2%,0,0) rotate(0deg)}to{transform:translate3d(2%,-1%,0) rotate(4deg)}}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 0 #a7f36b00)}50%{filter:drop-shadow(0 0 8px #a7f36b55)}}
+@keyframes titleRise{from{opacity:0;transform:translateY(18px);letter-spacing:-1px}to{opacity:1;transform:translateY(0)}}
+@keyframes titleShimmer{to{background-position:220% center}}
+@keyframes eyebrowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes orbFloat{from{transform:translate3d(-8px,4px,0) scale(.92)}to{transform:translate3d(9px,-8px,0) scale(1.08)}}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.995);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes frameIn{from{opacity:.5;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+@keyframes placeholderPulse{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Reference-inspired cinematic intro */
+body.intro-active{overflow:hidden}.intro-layer{position:fixed;inset:0;z-index:100;background:#000503;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease,transform .6s ease}.intro-layer canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.95}.intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,#000 100%),linear-gradient(180deg,#00140033,#000 95%)}.intro-center{position:relative;text-align:center;padding:24px}.intro-kicker{color:#7aff85;font:800 11px/1.5 monospace;letter-spacing:.55em;text-shadow:0 0 14px #45ff60}.intro-title{font-size:clamp(42px,9vw,112px);font-weight:1000;letter-spacing:.06em;line-height:.95;color:#d7ffda;text-shadow:0 0 8px #6dff7a,0 0 26px #20e63b,0 0 70px #13b52a;opacity:0;transform:translateY(26px);margin:20px 0 14px}.intro-title span{color:#50ff65}.intro-sub{color:#9abda0;font:700 12px monospace;letter-spacing:.28em;text-transform:uppercase}.intro-skip{position:absolute;right:24px;bottom:24px;background:#07130a;border-color:#3c8749;color:#baffc0;font:800 11px monospace;letter-spacing:.12em}.intro-out{opacity:0;transform:scale(1.035);pointer-events:none}
+#controllerBadge.connected{border-color:var(--lime);color:var(--lime)}
+.card{transform-style:preserve-3d}.card:focus-within{outline:2px solid var(--lime);outline-offset:3px}.art-shell{background:linear-gradient(135deg,#362a16,#111722)}.art-wars{background:linear-gradient(135deg,#3c1e1d,#111722)}
+@keyframes codeGlow{50%{text-shadow:0 0 18px #4cff67,0 0 40px #2cff4b}}
+@media(prefers-reduced-motion:reduce){.intro-title{opacity:1!important;transform:none!important}}
+
+/* Full-screen console-first layout */
+:root{--bg:#030806;--panel:#07130d;--panel2:#0b1d12;--line:#21432b;--lime:#7dff78;--cyan:#70f0b1}
+html,body{width:100%;min-height:100%;background:#030806}
+body{background:radial-gradient(ellipse at 50% -20%,#173b22 0,transparent 52%),linear-gradient(180deg,#030806,#050b08 70%,#020504)}
+header{height:76px;padding-inline:clamp(20px,4vw,72px);background:#030806dc;border-bottom-color:#24502e}
+main{width:100%;max-width:none;min-height:calc(100vh - 76px);padding:clamp(28px,4vw,58px) clamp(20px,5vw,84px) 52px}
+#library{max-width:1680px;margin:0 auto}
+#library h1{font-size:clamp(42px,6vw,82px);letter-spacing:-.045em}
+.sub{font-size:clamp(15px,1.3vw,18px);max-width:760px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(16px,1.6vw,25px)}
+.card{min-height:320px;border-radius:18px;background:linear-gradient(150deg,#102619,#09130d 72%);border-color:#244a2c}
+.art{height:164px;background-color:#08150c;border-bottom-color:#244a2c}
+.cardbody{padding:20px}
+.card h2{font-size:clamp(21px,1.7vw,27px)}
+.card p{font-size:14px}
+.panel{max-width:1680px;margin-inline:auto;background:#06110b;border-color:#244a2c;padding:clamp(18px,2vw,30px)}
+#play{width:100%;min-height:calc(100vh - 130px)}
+#frameWrap{width:100%;height:min(72vh,900px);min-height:420px;aspect-ratio:auto;border-radius:14px;border-color:#285735;background:#000}
+#gameFrame{height:100%;min-height:100%}
+.gamebar{padding-bottom:4px}
+button.primary{background:linear-gradient(135deg,#a4ff86,#64ed78);box-shadow:0 0 24px #79ff7820}
+@media(max-width:700px){header{height:64px}main{min-height:calc(100vh - 64px);padding:24px 16px 40px}#frameWrap{height:68vh;min-height:340px}.card{min-height:290px}}
+</style></head>
+<body>
+<div class="intro-layer" id="arcadeIntro" aria-label="Xbox Arcade intro">
+ <canvas id="introCanvas"></canvas><div class="intro-vignette"></div>
+ <div class="intro-center"><div class="intro-kicker">SYSTEM BOOT // ARCADE NETWORK</div><div class="intro-title" id="introTitle">XBOX <span>ARCADE</span></div><div class="intro-sub">Press A or Enter to continue</div></div>
+ <button class="intro-skip" data-skip>SKIP INTRO ↗</button>
+</div>
+<header><div class="logo">XBOX <b>ARCADE</b></div><div class="headright"><span class="pill" id="controllerBadge">CONTROLLER: CHECKING</span><button id="musicToggle" aria-label="Toggle background music">♫ MUSIC OFF</button><button id="home">LIBRARY</button></div></header>
+<main>
+<section id="library">
+ <div class="eyebrow">The couch-play collection</div><h1>Pick your next game.</h1>
+ <p class="sub">A controller-friendly game hub for Microsoft Edge on Xbox. Choose a title to load it inside the Arcade player. Use the Xbox controller to navigate the Arcade interface; in-game controller support depends on each game.</p>
+ <div class="toolbar"><input id="search" placeholder="Search your games…" aria-label="Search games"></div>
+ <div class="grid" id="cards"></div>
+ <p class="foot">Xbox Arcade is an independent fan-made launcher and is not affiliated with Microsoft or the game creators.</p>
+</section>
+<section id="controls" class="panel hidden">
+ <div class="topline"><div><div class="eyebrow">Button layout</div><h2 id="controlTitle">Controls</h2></div><button id="back">BACK TO LIBRARY</button></div>
+ <div id="controlRows" class="mapping"></div><p class="muted" id="controlHelp" style="font-size:12px;margin:16px 0 0"></p>
+</section>
+<section id="play" class="panel hidden">
+ <div class="topline"><div><div class="eyebrow">Now loading</div><h2 id="playTitle">Game</h2></div><button id="backFromPlay">LIBRARY</button></div>
+ <div id="subgames" class="subgames hidden"></div>
+ <div id="frameWrap"><div id="framePlaceholder"><div><div class="eyebrow">Xbox Arcade</div><h3>Loading game…</h3><p>The game is loading inside the Arcade player. Some hosts block embedded playback.</p></div></div><iframe id="gameFrame" title="Game window" allow="autoplay; fullscreen; gamepad; pointer-lock; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <div class="gamebar"><div class="left"><button id="reloadGame">RELOAD</button></div><div class="right"><button id="fullscreenGame">FULLSCREEN</button><button id="showControls">CONTROLS</button><span class="status" id="inputStatus">Controller: waiting for input</span></div></div>
+ <div class="warning" id="embedNote">Controller mappings are shown as a guide. A cross-origin embedded game does not let this launcher inject controls into its internal game logic; controller support depends on the game itself.</div>
+</section>
+</main>
+<script src="./music.js"></script><script src="./input.js"></script><script src="./app.js"></script><script src="./intro.js"></script>
+</body></html>

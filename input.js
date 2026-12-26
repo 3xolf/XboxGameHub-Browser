@@ -1,0 +1,23 @@
+/* Xbox controller support for the Arcade interface. This does NOT inject input into cross-origin games. */
+(() => {
+ 'use strict';
+ const listeners=new Set();let game='';
+ const maps={
+  fnaf:{buttons:{1:'lights',2:'doors',3:'cameras',0:'interact',9:'pause'},keys:{KeyB:'lights',KeyX:'doors',KeyY:'cameras',Enter:'interact',Escape:'pause'}},
+  baldi:{buttons:{14:'inventoryPrevious',15:'inventoryNext',2:'useItem',0:'interact',9:'pause'},keys:{ArrowLeft:'inventoryPrevious',ArrowRight:'inventoryNext',KeyX:'useItem',Enter:'interact',Escape:'pause'}},
+  eggy:{buttons:{6:'brake',7:'accelerate',9:'pause'},keys:{ArrowRight:'accelerate',KeyD:'accelerate',ArrowLeft:'brake',KeyA:'brake',Escape:'pause'}},
+  shellshockers:{buttons:{0:'jump',1:'melee',2:'reload',3:'swapWeapon',4:'inspect',5:'grenade',6:'aim',7:'fire',9:'pause'},keys:{KeyW:'moveForward',KeyA:'moveLeft',KeyS:'moveBackward',KeyD:'moveRight',Space:'jump',ShiftLeft:'aim',KeyQ:'grenade',KeyR:'reload',KeyE:'swapWeapon',Escape:'pause'}}
+ };
+ const active=new Map(),heldKeys=new Set();let uiFocusIndex=0,lastUiButtons=[];
+ function emit(action,pressed,source,id){const detail={game,action,pressed,source,control:id};listeners.forEach(fn=>{try{fn(detail)}catch(err){console.error(err)}});window.dispatchEvent(new CustomEvent('xboxarcade:input',{detail}))}
+ function set(action,pressed,source,id){if(!action)return;const key=source+':'+action+':'+id,old=active.get(key)||false;if(old!==!!pressed){active.set(key,!!pressed);emit(action,!!pressed,source,id)}}
+ function releaseAll(){for(const [key,down] of active){if(down){const p=key.split(':');emit(p[1],false,'release',p.slice(2).join(':'))}}active.clear();heldKeys.clear()}
+ function setGame(id){releaseAll();game=id;return maps[id]||null}
+ function keyHandler(down,e){const action=maps[game]?.keys?.[e.code];if(!action)return;if(down){if(heldKeys.has(e.code))return;heldKeys.add(e.code)}else heldKeys.delete(e.code);set(action,down,'keyboard',e.code)}
+ window.addEventListener('keydown',e=>keyHandler(true,e));window.addEventListener('keyup',e=>keyHandler(false,e));window.addEventListener('blur',releaseAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll()});
+ let lastPad=null;function moveUiFocus(dir){const items=[...document.querySelectorAll('button:not(:disabled):not(.hidden),input:not(:disabled),a[href]')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');if(!items.length)return;const current=items.indexOf(document.activeElement);uiFocusIndex=current<0?0:(current+dir+items.length)%items.length;items[uiFocusIndex].focus({preventScroll:true});items[uiFocusIndex].scrollIntoView({block:'nearest',inline:'nearest'});}
+ function poll(){const pads=Array.from(navigator.getGamepads?.()||[]),pad=pads.find(p=>p?.connected);if(pad){lastPad=pad.index;const navDown=(i)=>!!pad.buttons[i]?.pressed;const edge=(i)=>navDown(i)&&!lastUiButtons[i];if(edge(12)||edge(14)||((pad.axes?.[1]||0)<-.7))moveUiFocus(-1);if(edge(13)||edge(15)||((pad.axes?.[1]||0)>.7))moveUiFocus(1);const inPlay=!document.getElementById('play')?.classList.contains('hidden');if(!inPlay&&edge(0)&&document.activeElement&&document.activeElement!==document.body&&document.activeElement.tagName==='BUTTON'&&document.activeElement.getClientRects().length)document.activeElement.click();lastUiButtons=pad.buttons.map(b=>b.pressed);const mapping=maps[game]?.buttons||{};for(const [i,b] of pad.buttons.entries()){const action=mapping[i];if(action)set(action,b.pressed,'gamepad',i)}const axes=pad.axes||[];const nav=[['ArrowLeft',axes[0]<-.55],['ArrowRight',axes[0]>.55],['ArrowUp',axes[1]<-.55],['ArrowDown',axes[1]>.55]];for(const [code,down] of nav){const key='nav:'+code;if(down&&!active.get(key)){active.set(key,true)}else if(!down&&active.get(key)){active.set(key,false)}}
+  const badge=document.getElementById('controllerBadge');if(badge){badge.textContent='CONTROLLER CONNECTED';badge.classList.add('connected')}const status=document.getElementById('inputStatus');if(status)status.textContent='Xbox controller detected · '+pad.id;
+ }else{if(lastPad!==null){releaseAll();lastPad=null}const badge=document.getElementById('controllerBadge');if(badge){badge.textContent='CONTROLLER: CONNECT ONE';badge.classList.remove('connected')}}requestAnimationFrame(poll)}
+ window.XboxArcadeInput={setGame,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},get currentGame(){return game},getMap(id){return maps[id]||null}};window.addEventListener('gamepadconnected',releaseAll);window.addEventListener('gamepaddisconnected',releaseAll);requestAnimationFrame(poll);
+})();
